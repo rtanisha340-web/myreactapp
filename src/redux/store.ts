@@ -1,8 +1,11 @@
 import { configureStore } from "@reduxjs/toolkit";
-import authSlice from "./Auth/authSlice"
+import authReducer from "./Auth/authSlice"
+import cardReducer  from "./Card/CardSlice";
+
 export const store = configureStore({
     reducer:{
-        auth:authSlice,
+        auth:authReducer,
+        card:cardReducer,
     }
 })
 

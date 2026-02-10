@@ -75,6 +75,34 @@ function Nav() {
             >
               Home
             </Link>
+              <Link
+              to="/addcard"
+              style={linkStyle}
+              onMouseEnter={(e: any) => {
+                e.target.style.backgroundColor = "#e0f2fe";
+                e.target.style.color = "#0284c7";
+              }}
+              onMouseLeave={(e: any) => {
+                e.target.style.backgroundColor = "transparent";
+                e.target.style.color = "#1f2937";
+              }}
+            >
+              Add Card
+            </Link>
+            <Link
+              to="/Cardlist"
+              style={linkStyle}
+              onMouseEnter={(e: any) => {
+                e.target.style.backgroundColor = "#e0f2fe";
+                e.target.style.color = "#0284c7";
+              }}
+              onMouseLeave={(e: any) => {
+                e.target.style.backgroundColor = "transparent";
+                e.target.style.color = "#1f2937";
+              }}
+            >
+              Card List
+            </Link>
 
 
           </div>
