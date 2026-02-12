@@ -5,8 +5,6 @@ import { loginUser } from "../redux/Auth/authThunk";
 import { type AppDispatch, type RootState } from "../redux/store";
 import { useNavigate } from "react-router-dom";
 
-
-
 function Login() {
   const dispatch = useDispatch<AppDispatch>();
   const navigate = useNavigate();
@@ -14,7 +12,6 @@ function Login() {
   const { loading } = useSelector(
     (state: RootState) => state.auth
   );
-
 
   const [formData, setFormData] = useState({
     email: "",
@@ -27,10 +24,6 @@ function Login() {
 
   const handleSubmit = async (e: any) => {
     e.preventDefault();
-    // dispatch(loginUser(formData)).then(() => {
-    //   navigate("/dashboard");
-    // });
-
     try {
       await dispatch(loginUser(formData)).unwrap();
       navigate("/");
@@ -38,8 +31,6 @@ function Login() {
       console.log("Login failed:", err);
     }
   };
-
-
 
   return (
     <Box

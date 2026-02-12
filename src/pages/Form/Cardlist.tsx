@@ -1,18 +1,17 @@
 import { useDispatch, useSelector } from "react-redux";
-import { Box, Typography, Paper, Divider } from "@mui/material";
+import { Box, Typography, Paper, Divider, IconButton } from "@mui/material";
 import { useEffect } from "react"
-import { cardthunk, deletecard } from "../redux/Card/CardThunk";
-import { type AppDispatch, type RootState } from "../redux/store";
+import { cardthunk, deletecard } from "../../redux/Card/CardThunk";
+import { type AppDispatch, type RootState } from "../../redux/store";
 import EditIcon from '@mui/icons-material/Edit';
 import DeleteIcon from '@mui/icons-material/Delete';
 import { useNavigate } from "react-router-dom";
-import { SiPayloadcms } from "react-icons/si";
-
+import VisibilityIcon from '@mui/icons-material/Visibility';
 
 
 
 function Cardlist() {
-  const { card, loading, error } = useSelector((state: RootState) => state.card);
+  const { card } = useSelector((state: RootState) => state.card);
   const dispatch = useDispatch<AppDispatch>();
 
 
@@ -26,12 +25,16 @@ function Cardlist() {
     navigate(`/editcard/${ItemId}`)
   }
 
-  const handledelete=(ItemId:string) =>{
-    if(ItemId){
+  const handledelete = (ItemId: string) => {
+    if (ItemId) {
       alert("are you sure you want to delete")
     }
     dispatch(deletecard(ItemId));
-}
+  }
+
+  const handleview = (ItemId: string) => {
+    navigate(`/Cardlist/Card_detail/${ItemId}`);
+  }
 
   return (
     <>
@@ -66,7 +69,7 @@ function Cardlist() {
           }}
         >
 
-          {card && card.length > 0 && card?.map((item:any) => (
+          {card && card.length > 0 && card?.map((item: any) => (
             <Paper sx={{ p: 4, width: 400, }} key={item.id}>
               <Typography>Title: {item?.title}</Typography>
               <Typography>Description: {item?.description}</Typography>
@@ -75,22 +78,17 @@ function Cardlist() {
                   src={`${item.image}`}
                   alt="card"
                   style={{ width: "100%", marginTop: "10px", borderRadius: "8px", height: "500px" }}
-
-
-
-                />
+                   />
 
               )}
               <div style={{ display: "flex", justifyContent: "end", gap: 10 }}>
-                <span onClick={() => handleEdit(item.id)} style={{ cursor: "pointer" }}><EditIcon /></span>
-                <span onClick={() => handledelete(item.id)} style={{ cursor: "pointer" }}> <DeleteIcon /></span>
-
+                <IconButton onClick={() => handleEdit(item.id)} style={{ cursor: "pointer" }}><EditIcon /></IconButton>
+                <IconButton onClick={() => handledelete(item.id)} style={{ cursor: "pointer" }}> <DeleteIcon /></IconButton>
+                <IconButton onClick={() => handleview(item.id)} style={{ cursor: "pointer" }}>< VisibilityIcon /></IconButton>
               </div>
 
             </Paper>
-
           ))}
-
         </Box>
 
       </div>

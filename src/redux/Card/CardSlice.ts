@@ -1,5 +1,5 @@
 import { createSlice } from "@reduxjs/toolkit";
-import { addCard, cardthunk, deletecard, getCardDataById, updatecard } from "./CardThunk";
+import { addCard, cardthunk, deletecard, getCardDataById } from "./CardThunk";
 
 interface Card {
   id?: number;
@@ -46,7 +46,6 @@ const cardSlice = createSlice({
       .addCase(cardthunk.fulfilled, (state, action) => {
         state.loading = false;
         state.card = action.payload;
-        // console.log(state.card)
       })
       .addCase(cardthunk.rejected, (state, action) => {
         state.loading = false;
@@ -58,7 +57,6 @@ const cardSlice = createSlice({
       })
       .addCase(deletecard.fulfilled, (state, action) => {
         state.loading = false;
-        console.log(action.payload)
         state.card = state.card.filter((item:any)=>item.id !==action.payload)
       })
       .addCase(deletecard.rejected, (state, action) => {

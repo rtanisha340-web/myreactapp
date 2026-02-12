@@ -6,7 +6,8 @@ import PrivateRoute from "./PrivateRoute";
 import NotFoundPage from "./pages/NotFoundPage";
 import Nav from "./pages/Nav";
 import AddCard from "./pages/Form/AddCard";
-import Cardlist from "./pages/Cardlist";
+import Cardlist from "./pages/Form/Cardlist";
+import CardDetail from "./pages/Form/CardDetail";
 
 
 function App() {
@@ -23,6 +24,7 @@ function App() {
           <Route path="/editcard/:id" element={<PrivateRoute><AddCard /></PrivateRoute>} />
           <Route path="/deletecard/:id" element={<PrivateRoute><AddCard /></PrivateRoute>} />
           <Route path="/Cardlist" element={<PrivateRoute><Cardlist /></PrivateRoute>} />
+          <Route path="/Cardlist/Card_detail/:id" element={<PrivateRoute><CardDetail/></PrivateRoute>} />
         </Route>
 
       </Routes>

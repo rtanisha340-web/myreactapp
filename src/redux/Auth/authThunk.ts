@@ -1,36 +1,6 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import type { LoginUser, LoginPayload, } from "./type";
 
-// export const loginUser = createAsyncThunk<
-//   LoginUser[],        
-//   LoginPayload,         
-//   { rejectValue: string }  
-// >(
-//   "auth/loginUser",
-//   async (loginData, { rejectWithValue }) => {
-//     try {
-//       const response = await fetch("http://localhost:3000/login", {
-//         method: "POST",
-//         headers: {
-//           "Content-Type": "application/json"
-//         },
-//         body: JSON.stringify(loginData)
-//       });
-
-//       const data = await response.json();
-
-//       if (!response.ok) {
-//         return rejectWithValue(data.error || "Login failed");
-//       }
-
-//       return data; // { token: string }
-//     } catch {
-//       return rejectWithValue("Something went wrong");
-//     }
-//   }
-// );
-
-
 export const loginUser = createAsyncThunk<
   LoginUser,
   LoginPayload,

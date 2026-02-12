@@ -5,8 +5,7 @@ import { useEffect } from "react";
 import { getUsers } from "../redux/Auth/authThunk";
 
 function Dashboard() {
-  const { user, loading, error } = useSelector((state: RootState) => state.auth);
-  // console.log("users...",user);
+  const { user } = useSelector((state: RootState) => state.auth);
   const dispatch = useDispatch<AppDispatch>();
 
   useEffect(() => {
@@ -37,9 +36,7 @@ function Dashboard() {
           <Typography>Password: {item?.password}</Typography>
         </Paper>
       ))}
-
     </Box>
-     
     </>
   );
 }

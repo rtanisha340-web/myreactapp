@@ -3,7 +3,6 @@ import { useDispatch, useSelector } from "react-redux";
 import type { AppDispatch, RootState } from "../../redux/store";
 import { Box, Button, Card, CardContent, TextField, Typography, } from "@mui/material";
 import { addCard, getCardDataById } from "../../redux/Card/CardThunk";
-import { updatecard } from "../../redux/Card/CardThunk";
 import { useParams } from "react-router-dom";
 
 
@@ -21,24 +20,19 @@ function AddCardForm() {
     image: "",
   });
 
-
   const { item } = useSelector((state: RootState) => state.card);
-  // console.log(item);
-
-  
-
   const params = useParams();
   const dataId = params.id as string;
 
   useEffect(() => {
-  if (item && dataId) {
-    setFormData({
-      title: item.title,
-      description: item.description,
-      image: item.image,
-    });
-  }
-}, [item, dataId]);
+    if (item && dataId) {
+      setFormData({
+        title: item.title,
+        description: item.description,
+        image: item.image,
+      });
+    }
+  }, [item, dataId]);
 
 
   useEffect(() => {
@@ -46,6 +40,9 @@ function AddCardForm() {
       dispatch(getCardDataById(dataId));
     }
   }, [dataId])
+
+
+
 
 
   // handle text inputs

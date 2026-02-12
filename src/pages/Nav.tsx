@@ -43,7 +43,7 @@ function Nav() {
           My App
         </h2>
 
-        <nav style={{ display: "flex", flexDirection: "column"  }}>
+        <nav style={{ display: "flex", flexDirection: "column" }}>
 
           <div style={{ display: "flex", flexDirection: "column", height: "80vh" }}>
             <Link
@@ -75,7 +75,7 @@ function Nav() {
             >
               Home
             </Link>
-              <Link
+            <Link
               to="/addcard"
               style={linkStyle}
               onMouseEnter={(e: any) => {
@@ -114,7 +114,6 @@ function Nav() {
 
         </nav>
       </div>
-
 
       {/* Main Content */}
       <div

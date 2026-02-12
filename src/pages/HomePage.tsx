@@ -7,22 +7,19 @@ export default function HomePage() {
             sx={{
                 minHeight: "100vh",
                 bgcolor: "#f4f6f8",
-                
             }}
         >
-           <h2 style={{display:"flex",justifyContent:"center"}}>Home</h2>
-   <Divider/>
-
- 
+            <h2 style={{ display: "flex", justifyContent: "center" }}>Home</h2>
+            <Divider />
 
             {/* Content Section */}
             <Box
                 sx={{
                     display: "flex",
                     gap: 3,
-                    justifyContent:"center",
+                    justifyContent: "center",
                     flexWrap: "wrap",
-                    marginTop:"20px"
+                    marginTop: "20px"
                 }}
             >
                 <Card
