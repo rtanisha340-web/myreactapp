@@ -2,11 +2,12 @@ import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import type { AppDispatch, RootState } from "../../redux/store";
 import { Box, Button, Card, CardContent, TextField, Typography, } from "@mui/material";
-import { addCard, getCardDataById } from "../../redux/Card/CardThunk";
-import { useParams } from "react-router-dom";
+import { addCard, getCardDataById, updatecard } from "../../redux/Card/CardThunk";
+import { useNavigate, useParams } from "react-router-dom";
 
 
 interface CardFormData {
+  id?: string | number | null;
   title: string;
   description: string;
   image: string;
@@ -15,11 +16,12 @@ interface CardFormData {
 function AddCardForm() {
   const dispatch = useDispatch<AppDispatch>();
   const [formData, setFormData] = useState<CardFormData>({
+    id: "",
     title: "",
     description: "",
     image: "",
   });
-
+const navigate = useNavigate()
   const { item } = useSelector((state: RootState) => state.card);
   const params = useParams();
   const dataId = params.id as string;
@@ -27,6 +29,7 @@ function AddCardForm() {
   useEffect(() => {
     if (item && dataId) {
       setFormData({
+        id: item.id,
         title: item.title,
         description: item.description,
         image: item.image,
@@ -80,11 +83,18 @@ function AddCardForm() {
       alert("All fields are required");
       return;
     }
+    const id = item?.id;
+    const payload = dataId ? { id, title, description, image } : { title, description, image };;
 
-    const payload = { title, description, image };
+    if (dataId) {
+      dispatch(updatecard(payload))
+    } else {
+      dispatch(addCard(payload));
+    }
 
-    dispatch(addCard(payload));
+    navigate("/Cardlist")
     setFormData({
+      id: "",
       title: "",
       description: "",
       image: "",
@@ -94,7 +104,7 @@ function AddCardForm() {
     <Card sx={{ maxWidth: 400, mx: "auto", mt: 4 }}>
       <CardContent>
         <Typography variant="h6" mb={2}>
-          Add Card
+          {dataId ? "Update Card" : " Add Card"}
         </Typography>
 
         <Box component="form" onSubmit={handleSubmit}>
@@ -125,7 +135,7 @@ function AddCardForm() {
             fullWidth
             sx={{ mt: 2 }}
           >
-            Upload Image
+            {dataId ? "Update Image" : "Upload Image"}
             <input
               type="file"
               hidden
@@ -155,7 +165,7 @@ function AddCardForm() {
             fullWidth
             sx={{ mt: 3 }}
           >
-            Add Card
+            {dataId ? "Update" : "Add"}
           </Button>
         </Box>
       </CardContent>

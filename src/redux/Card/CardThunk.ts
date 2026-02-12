@@ -1,4 +1,5 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
+import type { Card } from "./CardSlice";
 
 
 export const addCard = createAsyncThunk(
@@ -52,9 +53,11 @@ export const cardthunk = createAsyncThunk
   );
 
 export const updatecard = createAsyncThunk(
-  "card/updatecard", async (payload, { rejectWithValue }) => {
+  "card/updatecard", async (payload:Card, { rejectWithValue }) => {
+ 
+    
     try {
-      const res = await fetch(`http://localhost:3000/Card/${payload}`, {
+      const res = await fetch(`http://localhost:3000/Card/${payload.id}`, {
         method: "PUT",
         headers: {
           "Content-Type": "application/json"

@@ -1,8 +1,8 @@
 import { createSlice } from "@reduxjs/toolkit";
 import { addCard, cardthunk, deletecard, getCardDataById } from "./CardThunk";
 
-interface Card {
-  id?: number;
+export interface Card {
+  id?: number | string;
   title: string,
   description: string,
   image: string;
